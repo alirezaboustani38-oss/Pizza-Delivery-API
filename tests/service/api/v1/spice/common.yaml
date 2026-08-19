@@ -1,0 +1,9 @@
+---
+
+name: Common
+description: common test information
+
+variables:
+  spice_name: "Oregano"
+  spice_price: 0.99
+  spice_stock: 20

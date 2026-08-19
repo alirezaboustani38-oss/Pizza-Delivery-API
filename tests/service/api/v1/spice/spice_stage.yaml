@@ -1,0 +1,43 @@
+---
+
+name: Spice stage
+
+description:
+  Reusable test stage for creating spices
+
+variables:
+
+  spice_name: "Oregano"
+  spice_price: 0.99
+  spice_stock: 20
+
+stages:
+
+  - id: create_spice
+    name: create the test spice
+    request:
+      url: http://{tavern.env_vars.API_SERVER}:{tavern.env_vars.API_PORT}/v1/spices
+      method: POST
+      json:
+        name: "{spice_name:s}"
+        price: !float "{spice_price:f}"
+        stock: !int "{spice_stock:d}"
+
+    response:
+      status_code: 201
+      json:
+        id: !anything
+        name: "{spice_name:s}"
+        price: !float "{spice_price:f}"
+        stock: !int "{spice_stock:d}"
+      save:
+        json:
+          spice_id: id
+
+  - id: delete_spice
+    name: Delete spice with id
+    request:
+      url: http://{tavern.env_vars.API_SERVER}:{tavern.env_vars.API_PORT}/v1/spices/{spice_id}
+      method: DELETE
+    response:
+      status_code: 204

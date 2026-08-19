@@ -1,0 +1,115 @@
+Here you will find all returned IDs from testing the 1st Lab:
+jedes mal wenn man etwas erstellt sollte man eine https 201 return code bekommen
+1) I created Dough
+response 201
+{
+  "name": "Neapolitan",
+  "price": 5.2,
+  "description": "Neapolitan Dough",
+  "stock": 10,
+  "id": "e7621173-ca04-4a5a-b749-37ba72dff120"
+}
+
+2) Toppig 1
+{
+  "name": "Fungi",
+  "price": 1.2,
+  "description": "Fungi",
+  "stock": 10,
+  "id": "a060a256-10ee-4f68-b9a5-b67f30c70026"
+}
+3) Topping 2
+{
+  "name": "Ham",
+  "price": 2.2,
+  "description": "Ham",
+  "stock": 10,
+  "id": "fb2680db-324c-484c-bd53-8e7141244503"
+}
+
+4) Pizza Type erstellt
+{
+  "name": "Pizza Speciale",
+  "price": 11.5,
+  "description": "Pizza Speciale",
+  "id": "12568459-78a9-44ed-9e5b-093915957967"
+}
+
+
+5) Tooping to pizza adden
+Ich brauche die Endpoints Create Pizza Type Topping
+für fungi {
+  "quantity": 5,
+  "topping_id": "a060a256-10ee-4f68-b9a5-b67f30c70026"
+}
+für ham
+Response body
+Download
+{
+  "quantity": 5,
+  "topping_id": "fb2680db-324c-484c-bd53-8e7141244503"
+}
+
+6) Beverage erstellen
+{
+  "name": "Coca Cola",
+  "price": 4,
+  "description": "Coca Cola",
+  "stock": 20,
+  "id": "4995ff80-4b21-4ed2-b988-883e149e7dcb"
+}
+
+7) User erstellen
+{
+  "username": "Lab Engineer",
+  "id": "a8b0ab67-2122-4070-992b-2d93ccf9a292"
+}
+
+8) Order erstellen
+{
+  "address": {
+    "street": "Birkenweg",
+    "post_code": "64295",
+    "house_number": 7,
+    "country": "Germany",
+    "town": "Darmstadt",
+    "first_name": "Ralf",
+    "last_name": "Hahn",
+    "id": "06f175b1-7fe9-4b4d-9773-242fa1128e37"
+  },
+  "user_id": "a8b0ab67-2122-4070-992b-2d93ccf9a292",
+  "order_status": "COMPLETED",
+  "id": "799dda75-6da8-43b1-ba48-0373e872e9df",
+  "order_datetime": "2026-05-09T13:15:13.928295Z"
+}
+
+9) add pizza to the order
+[
+  {
+    "name": "Pizza Speciale",
+    "price": 11.5,
+    "description": "Pizza Speciale",
+    "id": "8fd57439-3661-4773-b31a-9ad36d0c166b"
+  }
+] COde 200  hier!
+
+10) Bevergae zu order hinzufügen
+Error conflict
+http://localhost:8000/v1/order/799dda75-6da8-43b1-ba48-0373e872e9df/beverages#
+Problem ehier
+        if not stock_beverage_crud.beverage_is_available(beverage_quantity.beverage_id, beverage_quantity.quantity, db):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT)
+
+        Änderung
+            if not stock_beverage_crud.beverage_is_available(beverage_quantity.beverage_id, beverage_quantity.quantity, db) is False:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT)
+
+   "quantity": 1,
+  "beverage_id": "4995ff80-4b21-4ed2-b988-883e149e7dcb"
+}
+
+
+Bugfix 2:
+CRUD = Create, Read, Update, Delete
+die datenlogik
+wenn eine neue order erstellt wird, wird iese direkt auf complete gesetzt auch wenn das noch gar nicht der fall ist

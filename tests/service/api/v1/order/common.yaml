@@ -1,0 +1,61 @@
+---
+
+name: Common
+description: common test information
+
+variables:
+  quantity: 5
+  not_available_id: "00000000-0000-0000-0000-000000000000"
+
+  order_price_pizza: 5
+  order_beverage_quantity_1: 4
+  order_price_beverage_1: 11.96
+  order_beverage_quantity_2: 2
+  order_price_beverage_2: 5.98
+  invalid_order_beverage_quantity: 16
+  invalid_order_beverage_quantity_2: 0
+
+
+  address_street: "Schöfferstraße"
+  address_post_code: "64295"
+  address_fake_street: "Yeet"
+  address_house_number: 3
+  address_country: "Deutschland"
+  address_town: "Darmstadt"
+  address_first_name: "Rainer"
+  address_last_name: "Zufall"
+
+
+  topping1_quantity: 2
+  topping2_quantity: 1
+
+  cold: false
+
+  price_no_toppings: 3
+  price_2_toppings: 5
+
+  pizza_name: "Salami"
+  pizza_price: 5
+  pizza_description: "Italian quality"
+
+
+  topping_name: "Salami"
+  topping_price: 1.50
+  topping_description: "Italian quality"
+  topping_stock: 10
+
+  dough_name: "Whole Grain"
+  dough_price: 1.50
+  dough_description: "Test Dough"
+  dough_stock: 10
+
+  spice_name: "Oregano"
+  spice_price: 0.50
+  spice_stock: 10
+
+  sauce_name: "Tomato"
+  sauce_price: 1.20
+  sauce_description: "Classic tomato"
+  sauce_stock: 10
+
+  default_sauce_id: "11111111-1111-1111-1111-111111111111"

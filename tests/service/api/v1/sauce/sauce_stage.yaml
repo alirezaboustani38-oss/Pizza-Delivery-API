@@ -1,0 +1,50 @@
+---
+
+name: Sauce stage
+
+description:
+  Reusable test stage for creating sauces
+
+variables:
+
+  sauce_name: "Tomato Sauce"
+  sauce_price: 1.49
+  sauce_description: "Classic tomato sauce"
+  sauce_stock: 25
+
+stages:
+
+  - type: ref
+    id: create_spice
+
+  - id: create_sauce
+    name: create the test sauce
+    request:
+      url: http://{tavern.env_vars.API_SERVER}:{tavern.env_vars.API_PORT}/v1/sauces
+      method: POST
+      json:
+        name: "{sauce_name:s}"
+        price: !float "{sauce_price:f}"
+        description: "{sauce_description}"
+        stock: !int "{sauce_stock:d}"
+        spice_id: "{spice_id}"
+
+    response:
+      status_code: 201
+      json:
+        id: !anything
+        name: "{sauce_name:s}"
+        price: !float "{sauce_price:f}"
+        description: "{sauce_description}"
+        stock: !int "{sauce_stock:d}"
+      save:
+        json:
+          sauce_id: id
+
+  - id: delete_sauce
+    name: Delete sauce with id
+    request:
+      url: http://{tavern.env_vars.API_SERVER}:{tavern.env_vars.API_PORT}/v1/sauces/{sauce_id}
+      method: DELETE
+    response:
+      status_code: 204

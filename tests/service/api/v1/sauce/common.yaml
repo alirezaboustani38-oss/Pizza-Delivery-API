@@ -1,0 +1,10 @@
+---
+
+name: Common
+description: common test information
+
+variables:
+  sauce_name: "Tomato Sauce"
+  sauce_price: 1.49
+  sauce_description: "Classic tomato sauce"
+  sauce_stock: 25
